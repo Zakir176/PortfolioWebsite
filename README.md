@@ -99,7 +99,7 @@ PortfolioWebsite/
 
 Ready to collaborate on innovative projects or discuss systems architecture?
 
-- 📧 **Email:** [zakirhusseinmotala76@gmail.com](mailto:zakirhusseinmotala76@gmail.com)
+- 📧 **Email:** [zakirmotala76@gmail.com](mailto:zakirmotala76@gmail.com)
 - 💼 **LinkedIn:** [linkedin.com/in/zakir-motala](https://linkedin.com/in/zakir-motala)
 - 🐙 **GitHub:** [Zakir176](https://github.com/Zakir176)
 

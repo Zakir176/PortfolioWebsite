@@ -1,0 +1,7 @@
+# Large reference media (keep repo lightweight for GitHub Pages)
+portfolio redesign.mp4
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini

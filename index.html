@@ -1,324 +1,910 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zakir Motala | Systems Architect & Full-Stack Developer</title>
-    
-    <!-- SEO & Premium Social Sharing -->
-    <meta name="description" content="Systems Architect and Full-Stack Developer focused on building resilient, scalable systems with .NET, Vue.js, and AI modules.">
+
+    <!-- SEO & Social Sharing -->
+    <meta name="description" content="Systems Architect and Full-Stack Developer focused on building resilient, scalable systems with .NET, Vue.js, FastAPI, and local AI modules.">
     <meta property="og:title" content="Zakir Motala | Systems Architect">
-    <meta property="og:description" content="Building scalable systems that last. Explore the portfolio of Zakir Motala.">
+    <meta property="og:description" content="I architect resilient systems. I ship them to scale. Explore the portfolio of Zakir Motala.">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="images/Profile.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Prevent theme flash on load -->
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('zm-theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (_) {}
+        })();
+    </script>
+
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="main-frame">
-        <!-- Background Accents -->
-        <div class="aura-blob aura-1"></div>
-        <div class="aura-blob aura-2"></div>
+    <!-- Sticky Minimal Navigation -->
+    <header class="site-header" id="top">
+        <div class="header-inner">
+            <a href="#home" class="brand">
+                Zakir Motala<span class="accent-dot">.</span>
+            </a>
 
-        <!-- Navigation -->
-        <nav>
-            <div class="nav-logo">Zakir Motala<span class="text-gradient">.</span></div>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link">HOME</a></li>
-                <li><a href="#projects" class="nav-link">PROJECTS</a></li>
-                <li><a href="#services" class="nav-link">SKILLS</a></li>
-                <li><a href="#experience" class="nav-link">EXPERIENCE</a></li>
-                <li><a href="#about" class="nav-link">ABOUT</a></li>
-                <li><a href="#contact" class="nav-link" style="color: white; font-weight: 700;">LET'S TALK</a></li>
-            </ul>
-        </nav>
+            <nav class="desktop-nav" aria-label="Primary">
+                <a href="#projects" class="nav-item">Work</a>
+                <a href="#experience" class="nav-item">Experience</a>
+                <a href="#toolkit" class="nav-item">Toolkit</a>
+                <a href="#impact" class="nav-item">Impact</a>
+                <a href="#about" class="nav-item">About</a>
+            </nav>
 
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="hero-content">
-                <span class="hero-eyebrow">Systems Architect & Developer</span>
-                <h1 class="hero-title">
-                    I Build <span class="text-gradient">Resilient</span> Systems <br> that Scale.
-                </h1>
-                <p style="color: var(--text-gray); font-size: 1.25rem; margin-bottom: 50px; line-height: 1.6;">
-                    Speaker · Intern @ Uniplexity AI · Open Source Contributor <br> 
-                    Focused on .NET Core, Vue.js, and Infrastructure.
-                </p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn-grad">View Case Studies</a>
-                    <a href="https://github.com/Zakir176" target="_blank" class="nav-link" style="margin-left: 20px; display: inline-flex; align-items: center; gap: 8px;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image-container">
-                <img src="images/Profile.jpg" alt="Zakir Motala" class="hero-image">
-            </div>
-        </section>
-
-        <!-- Signature Marquee -->
-        <div class="marquee-container">
-            <div class="marquee-content">
-                <div class="marquee-item"><span class="marquee-dot"></span> FULL-STACK DEVELOPMENT</div>
-                <div class="marquee-item"><span class="marquee-dot"></span> SYSTEMS ARCHITECTURE</div>
-                <div class="marquee-item"><span class="marquee-dot"></span> AI MODULE INTEGRATION</div>
-                <div class="marquee-item"><span class="marquee-dot"></span> OPEN SOURCE CONTRIBUTOR</div>
-                <!-- Duplicate for seamless scroll -->
-                <div class="marquee-item"><span class="marquee-dot"></span> FULL-STACK DEVELOPMENT</div>
-                <div class="marquee-item"><span class="marquee-dot"></span> SYSTEMS ARCHITECTURE</div>
-                <div class="marquee-item"><span class="marquee-dot"></span> AI MODULE INTEGRATION</div>
-                <div class="marquee-item"><span class="marquee-dot"></span> OPEN SOURCE CONTRIBUTOR</div>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Toggle Dark / Light theme">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+                <a href="#contact" class="pill-btn pill-btn--primary header-cta">Let's talk</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+                    Menu
+                </button>
             </div>
         </div>
+    </header>
 
-        <!-- Capabilities Section -->
-        <section id="services" class="services">
-            <span class="section-label">Capabilities</span>
-            <h2 class="section-heading">What I'm <span class="text-gradient">Offering</span>.</h2>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">💻</div>
-                    <h3 class="service-title">Frontend Architecture</h3>
-                    <p class="service-desc">Crafting ultra-responsive, reactive interfaces using Vue 3, Pinia, and modern design systems tailored for performance.</p>
-                    <div class="tech-tags-mini">
-                        <span>Vue 3</span> <span>TypeScript</span> <span>Tailwind</span>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <div class="mobile-drawer-inner">
+            <a href="#projects" class="mobile-nav-link">Work</a>
+            <a href="#experience" class="mobile-nav-link">Experience</a>
+            <a href="#toolkit" class="mobile-nav-link">Toolkit</a>
+            <a href="#impact" class="mobile-nav-link">Impact</a>
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#contact" class="pill-btn pill-btn--primary mobile-nav-cta">Let's talk</a>
+        </div>
+    </div>
+
+    <main class="page-shell">
+        <!-- Ambient Noir Auras (subtle in dark, soft in light) -->
+        <div class="ambient-aura aura-top" aria-hidden="true"></div>
+        <div class="ambient-aura aura-bottom" aria-hidden="true"></div>
+
+        <!-- 1. HERO SECTION (Editorial Letter-Roll + Overlapping Portrait) -->
+        <section id="home" class="hero-section">
+            <div class="hero-stage">
+                <!-- Massive full-width letter-roll wordmark -->
+                <div class="hero-wordmark-wrap" aria-label="Systems Architect Portfolio">
+                    <div class="hero-wordmark" id="letterRoll" data-words="ARCHITECT,DEVELOPER,PORTFOLIO">
+                        ARCHITECT
                     </div>
                 </div>
-                <div class="service-card">
-                    <div class="service-icon">⚙️</div>
-                    <h3 class="service-title">Backend Infrastructure</h3>
-                    <p class="service-desc">Building robust C# .NET Core APIs and PostgreSQL databases designed for high concurrency and institutional scale.</p>
-                    <div class="tech-tags-mini">
-                        <span>.NET Core</span> <span>PostgreSQL</span> <span>REST</span> <span>Git</span> <span>Postman</span>
+
+                <!-- Editorial cutout portrait overlapping wordmark -->
+                <div class="hero-portrait-wrap">
+                    <div class="hero-portrait-cutout">
+                        <img src="images/Profile-cutout.png" alt="Zakir Motala portrait" class="hero-portrait">
+                        <div class="portrait-badge">
+                            <span class="status-dot"></span>
+                            Available for builds
+                        </div>
                     </div>
                 </div>
-                <div class="service-card">
-                    <div class="service-icon">🚀</div>
-                    <h3 class="service-title">System Integration</h3>
-                    <p class="service-desc">Merging AI capabilities and ERP modules into cohesive, productive workflows with clean documentation.</p>
-                    <div class="tech-tags-mini">
-                        <span>AI Modules</span> <span>ERP</span> <span>Agile</span>
+
+                <!-- Bottom editorial grid: Pitch left, Metrics right -->
+                <div class="hero-footer-grid">
+                    <div class="hero-pitch">
+                        <h1 class="hero-statement">
+                            I architect <span class="text-gradient">resilient</span> systems.<br>
+                            I ship them to scale.
+                        </h1>
+                        <p class="hero-subline">
+                            Systems Architect &amp; Full-Stack Developer &middot; Speaker &middot; Open Source Contributor.<br>
+                            Focused on .NET Core, Vue 3, FastAPI, and local AI infrastructure.
+                        </p>
+                        <div class="hero-cta-row">
+                            <a href="#projects" class="pill-btn pill-btn--primary">View selected work</a>
+                            <a href="https://github.com/Zakir176" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--ghost">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-metrics" aria-label="Key highlights">
+                        <div class="metric-item">
+                            <span class="metric-value">8+</span>
+                            <span class="metric-label">Systems shipped</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">4</span>
+                            <span class="metric-label">Internships</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">2x</span>
+                            <span class="metric-label">Conference speaker</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="content-section">
-            <span class="section-label">Case Studies</span>
-            <h2 class="section-heading">Featured <span class="text-gradient">Systems</span>.</h2>
-            
-            <div class="noir-projects-grid">
-                <!-- Project 1 -->
-                <div class="noir-project-card">
-                    <div class="noir-project-info">
-                        <span class="project-category">Vue CRUD App</span>
-                        <h3 class="noir-project-title">AlphaJournal</h3>
-                        <p class="noir-project-desc">A modern journal application structured around robust CRUD operations and sleek UI design methodologies.</p>
-                        <div class="noir-project-tags">
-                            <span>Vue.js</span> <span>State Management</span> <span>UI/UX</span>
-                        </div>
-                        <a href="https://github.com/Zakir176/AlphaJournal" target="_blank" class="noir-project-link">View Repository →</a>
-                    </div>
+        <!-- 2. SELECTED WORK (Split-Screen Scroll-Synced Showcase) -->
+        <section id="projects" class="section-block work-section">
+            <div class="section-container">
+                <div class="section-head work-head-mobile">
+                    <span class="eyebrow">Case Studies</span>
+                    <h2 class="section-title">Selected <span class="text-gradient">work</span></h2>
+                    <p class="section-subtitle">8 systems across FinTech, local AI, real-time web &amp; infrastructure.</p>
                 </div>
-                <!-- Project 2 -->
-                <div class="noir-project-card">
-                    <div class="noir-project-info">
-                        <span class="project-category">Media Infrastructure</span>
-                        <h3 class="noir-project-title">StreamOS</h3>
-                        <p class="noir-project-desc">Private media streaming OS with automated indexing and multi-profile isolation.</p>
-                        <div class="noir-project-tags">
-                            <span>Python</span> <span>Vue.js</span> <span>Service-Based</span>
-                        </div>
-                        <a href="https://github.com/Zakir176/StreamOS" target="_blank" class="noir-project-link">View Repository →</a>
+
+                <div class="work-split">
+                    <!-- Left: Scrollable Rich Project Preview Cards -->
+                    <div class="work-cards" id="workCards">
+
+                        <!-- 1. UB App -->
+                        <article class="work-card reveal" id="proj-ub-app" data-project="ub-app">
+                            <div class="work-visual mockup-pos">
+                                <!-- Future screenshot slot: replace mockup with <img src="images/projects/ub-app.png" alt="UB App"> -->
+                                <div class="mockup-chrome">
+                                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                    <span class="mockup-url">uniplexitybusiness.com / pos</span>
+                                </div>
+                                <div class="mockup-body mockup-grid-2">
+                                    <div class="mock-panel">
+                                        <span class="mock-kicker">ZRA Smart Invoice</span>
+                                        <div class="mock-stat">99.98% <span>compliant</span></div>
+                                        <div class="mock-bars">
+                                            <span style="height: 45%"></span>
+                                            <span style="height: 70%"></span>
+                                            <span style="height: 55%"></span>
+                                            <span style="height: 92%" class="active"></span>
+                                            <span style="height: 78%"></span>
+                                        </div>
+                                    </div>
+                                    <div class="mock-panel mock-panel--accent">
+                                        <span class="mock-kicker">AI Invoice Engine</span>
+                                        <div class="mock-line w-80"></div>
+                                        <div class="mock-line w-60"></div>
+                                        <div class="mock-pill">Verified &middot; .NET Core</div>
+                                    </div>
+                                </div>
+                                <div class="visual-chips">
+                                    <span>AI-Powered POS</span>
+                                    <span>FinTech</span>
+                                </div>
+                            </div>
+                            <div class="work-card-meta">
+                                <div class="work-card-top">
+                                    <h3 class="work-title">UB App</h3>
+                                    <a href="http://uniplexitybusiness.com/" target="_blank" rel="noopener noreferrer" class="work-link">Visit Site &rarr;</a>
+                                </div>
+                                <p class="work-desc">Smart POS system built for ZRA tax compliance featuring AI-driven invoice support and institutional-grade backend APIs.</p>
+                                <div class="tag-row">
+                                    <span>.NET Core</span><span>C#</span><span>FinTech</span><span>ERP</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 2. StreamOS -->
+                        <article class="work-card reveal" id="proj-streamos" data-project="streamos">
+                            <div class="work-visual mockup-media">
+                                <div class="mockup-chrome">
+                                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                    <span class="mockup-url">streamos.local / library</span>
+                                </div>
+                                <div class="mockup-body mockup-media-layout">
+                                    <div class="mock-hero-tile">
+                                        <span class="mock-pill">Auto-Indexed</span>
+                                        <div class="mock-title-bar">Multi-Profile Media Node</div>
+                                        <div class="mock-progress"><span style="width: 68%"></span></div>
+                                    </div>
+                                    <div class="mock-thumb-row">
+                                        <div class="mock-thumb"></div>
+                                        <div class="mock-thumb"></div>
+                                        <div class="mock-thumb"></div>
+                                    </div>
+                                </div>
+                                <div class="visual-chips">
+                                    <span>Media Infrastructure</span>
+                                    <span>Service-Based</span>
+                                </div>
+                            </div>
+                            <div class="work-card-meta">
+                                <div class="work-card-top">
+                                    <h3 class="work-title">StreamOS</h3>
+                                    <a href="https://github.com/Zakir176/StreamOS" target="_blank" rel="noopener noreferrer" class="work-link">View Repository &rarr;</a>
+                                </div>
+                                <p class="work-desc">Private media streaming OS with automated file indexing, clean playback pipelines, and multi-profile isolation.</p>
+                                <div class="tag-row">
+                                    <span>Python</span><span>Vue.js</span><span>Service-Based</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 3. Aura Vibe -->
+                        <article class="work-card reveal" id="proj-aura-vibe" data-project="aura-vibe">
+                            <div class="work-visual mockup-realtime">
+                                <div class="mockup-chrome">
+                                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                    <span class="mockup-url">aura-vibe.vercel.app / room-04</span>
+                                </div>
+                                <div class="mockup-body mockup-wave-layout">
+                                    <div class="mock-live-badge"><span class="status-dot"></span> WS SYNC &middot; 14ms</div>
+                                    <div class="mock-waveform">
+                                        <span style="height:30%"></span><span style="height:65%"></span><span style="height:90%"></span>
+                                        <span style="height:45%"></span><span style="height:80%"></span><span style="height:100%"></span>
+                                        <span style="height:60%"></span><span style="height:85%"></span><span style="height:40%"></span>
+                                        <span style="height:72%"></span><span style="height:50%"></span><span style="height:35%"></span>
+                                    </div>
+                                    <div class="mock-queue">
+                                        <div class="mock-queue-item active">01 &middot; Live Collaborative Queue</div>
+                                        <div class="mock-queue-item">02 &middot; Real-Time Vote Sync</div>
+                                    </div>
+                                </div>
+                                <div class="visual-chips">
+                                    <span>Real-Time Platform</span>
+                                    <span>WebSockets</span>
+                                </div>
+                            </div>
+                            <div class="work-card-meta">
+                                <div class="work-card-top">
+                                    <h3 class="work-title">Aura Vibe</h3>
+                                    <a href="https://aura-vibe.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-link">Live Demo &rarr;</a>
+                                </div>
+                                <p class="work-desc">Collaborative DJ platform with low-latency WebSocket synchronization and live room queue management.</p>
+                                <div class="tag-row">
+                                    <span>FastAPI</span><span>WebSockets</span><span>Vue 3</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 4. Tajweed Coach -->
+                        <article class="work-card reveal" id="proj-tajweed-coach" data-project="tajweed-coach">
+                            <div class="work-visual mockup-ai">
+                                <div class="mockup-chrome">
+                                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                    <span class="mockup-url">localhost:8000 / local-ai</span>
+                                </div>
+                                <div class="mockup-body mockup-grid-2">
+                                    <div class="mock-panel">
+                                        <span class="mock-kicker">Faster-Whisper</span>
+                                        <div class="mock-stat">100% <span>offline</span></div>
+                                        <div class="mock-line w-80"></div>
+                                        <div class="mock-line w-50"></div>
+                                    </div>
+                                    <div class="mock-panel mock-panel--accent">
+                                        <span class="mock-kicker">Ollama Feedback</span>
+                                        <div class="mock-pill">Real-time Recitation</div>
+                                        <div class="mock-line w-70"></div>
+                                    </div>
+                                </div>
+                                <div class="visual-chips">
+                                    <span>Local AI</span>
+                                    <span>Privacy-First</span>
+                                </div>
+                            </div>
+                            <div class="work-card-meta">
+                                <div class="work-card-top">
+                                    <h3 class="work-title">Tajweed Coach</h3>
+                                    <a href="https://github.com/Zakir176/Tajweedcoach" target="_blank" rel="noopener noreferrer" class="work-link">View Repository &rarr;</a>
+                                </div>
+                                <p class="work-desc">Privacy-focused Tajweed learning platform powered by local AI (Faster-Whisper &amp; Ollama) for real-time recitation feedback.</p>
+                                <div class="tag-row">
+                                    <span>Faster-Whisper</span><span>Ollama</span><span>Python</span><span>Vue.js</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 5. Apartex -->
+                        <article class="work-card reveal" id="proj-apartex" data-project="apartex">
+                            <div class="work-visual mockup-booking">
+                                <div class="mockup-chrome">
+                                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                    <span class="mockup-url">apartex.app / availability</span>
+                                </div>
+                                <div class="mockup-body mockup-booking-grid">
+                                    <div class="mock-calendar">
+                                        <span class="booked"></span><span class="booked"></span><span></span><span class="active"></span>
+                                        <span></span><span class="booked"></span><span class="active"></span><span></span>
+                                        <span class="active"></span><span></span><span class="booked"></span><span></span>
+                                    </div>
+                                    <div class="mock-panel">
+                                        <span class="mock-kicker">Live Inventory</span>
+                                        <div class="mock-stat">Sync <span>real-time</span></div>
+                                        <div class="mock-pill">FastAPI + Vue 3</div>
+                                    </div>
+                                </div>
+                                <div class="visual-chips">
+                                    <span>Booking Platform</span>
+                                    <span>Full-Stack</span>
+                                </div>
+                            </div>
+                            <div class="work-card-meta">
+                                <div class="work-card-top">
+                                    <h3 class="work-title">Apartex</h3>
+                                    <a href="https://github.com/Zakir176/Apartex" target="_blank" rel="noopener noreferrer" class="work-link">View Repository &rarr;</a>
+                                </div>
+                                <p class="work-desc">Property booking ecosystem for managing listings, reservations, and conflict-free real-time availability tracking.</p>
+                                <div class="tag-row">
+                                    <span>FastAPI</span><span>Vue 3</span><span>Database Design</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 6. AlphaJournal -->
+                        <article class="work-card reveal" id="proj-alphajournal" data-project="alphajournal">
+                            <div class="work-visual mockup-crud">
+                                <div class="mockup-chrome">
+                                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                    <span class="mockup-url">alphajournal / workspace</span>
+                                </div>
+                                <div class="mockup-body mockup-journal">
+                                    <div class="mock-sidebar">
+                                        <div class="mock-line w-80"></div>
+                                        <div class="mock-line w-60"></div>
+                                        <div class="mock-line w-70"></div>
+                                    </div>
+                                    <div class="mock-editor">
+                                        <span class="mock-kicker">Reactive State &middot; CRUD</span>
+                                        <div class="mock-line w-90"></div>
+                                        <div class="mock-line w-75"></div>
+                                        <div class="mock-line w-50"></div>
+                                    </div>
+                                </div>
+                                <div class="visual-chips">
+                                    <span>Vue CRUD App</span>
+                                    <span>UI/UX</span>
+                                </div>
+                            </div>
+                            <div class="work-card-meta">
+                                <div class="work-card-top">
+                                    <h3 class="work-title">AlphaJournal</h3>
+                                    <a href="https://github.com/Zakir176/AlphaJournal" target="_blank" rel="noopener noreferrer" class="work-link">View Repository &rarr;</a>
+                                </div>
+                                <p class="work-desc">Modern journaling application architected around clean CRUD pipelines, reactive state management, and distraction-free UI.</p>
+                                <div class="tag-row">
+                                    <span>Vue.js</span><span>State Management</span><span>UI/UX</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 7. Pickr -->
+                        <article class="work-card reveal" id="proj-pickr" data-project="pickr">
+                            <div class="work-visual mockup-curation">
+                                <div class="mockup-chrome">
+                                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                    <span class="mockup-url">pickr / smart-curate</span>
+                                </div>
+                                <div class="mockup-body mockup-photo-grid">
+                                    <div class="mock-photo keep"><span>KEEP &middot; 98%</span></div>
+                                    <div class="mock-photo blur"><span>BLUR</span></div>
+                                    <div class="mock-photo dup"><span>DUP</span></div>
+                                </div>
+                                <div class="visual-chips">
+                                    <span>Smart Curation</span>
+                                    <span>Mobile UX</span>
+                                </div>
+                            </div>
+                            <div class="work-card-meta">
+                                <div class="work-card-top">
+                                    <h3 class="work-title">Pickr</h3>
+                                    <a href="https://github.com/Zakir176/Pickr" target="_blank" rel="noopener noreferrer" class="work-link">View Repository &rarr;</a>
+                                </div>
+                                <p class="work-desc">Mobile-first photo curation tool that automatically detects blur, quality issues, and duplicates via intelligent image analysis.</p>
+                                <div class="tag-row">
+                                    <span>Image Processing</span><span>Mobile UX</span><span>JavaScript</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 8. BAS -->
+                        <article class="work-card reveal" id="proj-bas" data-project="bas">
+                            <div class="work-visual mockup-scanner">
+                                <div class="mockup-chrome">
+                                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                    <span class="mockup-url">bas-web / attendance</span>
+                                </div>
+                                <div class="mockup-body mockup-grid-2">
+                                    <div class="mock-panel">
+                                        <span class="mock-kicker">Barcode Scan</span>
+                                        <div class="mock-barcode" aria-hidden="true"></div>
+                                        <div class="mock-pill">Instant Check-In</div>
+                                    </div>
+                                    <div class="mock-panel mock-panel--accent">
+                                        <span class="mock-kicker">Lecturer Feed</span>
+                                        <div class="mock-stat">Live <span>Supabase</span></div>
+                                        <div class="mock-line w-70"></div>
+                                    </div>
+                                </div>
+                                <div class="visual-chips">
+                                    <span>Barcode Attendance</span>
+                                    <span>Real-Time</span>
+                                </div>
+                            </div>
+                            <div class="work-card-meta">
+                                <div class="work-card-top">
+                                    <h3 class="work-title">BAS</h3>
+                                    <a href="https://github.com/Zakir176/BAS-Web" target="_blank" rel="noopener noreferrer" class="work-link">View Repository &rarr;</a>
+                                </div>
+                                <p class="work-desc">Automated attendance system replacing paper registers with instant barcode scanning and real-time lecturer dashboards.</p>
+                                <div class="tag-row">
+                                    <span>Vue 3</span><span>Supabase</span><span>Real-Time</span>
+                                </div>
+                            </div>
+                        </article>
+
                     </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="noir-project-card">
-                    <div class="noir-project-info">
-                        <span class="project-category">AI-Powered POS</span>
-                        <h3 class="noir-project-title">UB App</h3>
-                        <p class="noir-project-desc">Smart POS system for ZRA compliance featuring AI-driven invoice support.</p>
-                        <div class="noir-project-tags">
-                            <span>.NET Core</span> <span>C#</span> <span>FinTech</span>
+
+                    <!-- Right: Sticky Synced Project Index (Video Concept) -->
+                    <aside class="work-index-col" aria-label="Selected work navigation">
+                        <div class="work-index-sticky">
+                            <span class="eyebrow">Selected work</span>
+                            <h2 class="work-index-heading">8 systems. Built to scale.</h2>
+                            <p class="work-index-sub">Scroll or pick a system to inspect its architecture.</p>
+
+                            <ul class="work-index-list" id="workIndexList">
+                                <li><button type="button" class="index-btn active" data-target="ub-app"><span class="index-dot"></span>UB App <span class="index-cat">POS / AI</span></button></li>
+                                <li><button type="button" class="index-btn" data-target="streamos"><span class="index-dot"></span>StreamOS <span class="index-cat">Media OS</span></button></li>
+                                <li><button type="button" class="index-btn" data-target="aura-vibe"><span class="index-dot"></span>Aura Vibe <span class="index-cat">Real-Time</span></button></li>
+                                <li><button type="button" class="index-btn" data-target="tajweed-coach"><span class="index-dot"></span>Tajweed Coach <span class="index-cat">Local AI</span></button></li>
+                                <li><button type="button" class="index-btn" data-target="apartex"><span class="index-dot"></span>Apartex <span class="index-cat">Booking</span></button></li>
+                                <li><button type="button" class="index-btn" data-target="alphajournal"><span class="index-dot"></span>AlphaJournal <span class="index-cat">Vue CRUD</span></button></li>
+                                <li><button type="button" class="index-btn" data-target="pickr"><span class="index-dot"></span>Pickr <span class="index-cat">Curation</span></button></li>
+                                <li><button type="button" class="index-btn" data-target="bas"><span class="index-dot"></span>BAS <span class="index-cat">Attendance</span></button></li>
+                            </ul>
+
+                            <a href="https://github.com/Zakir176" target="_blank" rel="noopener noreferrer" class="index-github-link">
+                                Explore all on GitHub &rarr;
+                            </a>
                         </div>
-                        <a href="http://uniplexitybusiness.com/" target="_blank" class="noir-project-link">Visit Site →</a>
-                    </div>
+                    </aside>
                 </div>
-                <!-- Project 4 -->
-                <div class="noir-project-card">
-                    <div class="noir-project-info">
-                        <span class="project-category">Real-time Platform</span>
-                        <h3 class="noir-project-title">Aura Vibe</h3>
-                        <p class="noir-project-desc">Collaborative DJ platform with real-time sync and WebSocket-based queue management.</p>
-                        <div class="noir-project-tags">
-                            <span>FastAPI</span> <span>WebSockets</span> <span>Vue 3</span>
-                        </div>
-                        <a href="https://aura-vibe.vercel.app/" target="_blank" class="noir-project-link">Live Demo →</a>
-                    </div>
-                </div>
-                <!-- Project 5: Tajweed Coach -->
-                <div class="noir-project-card">
-                    <div class="noir-project-info">
-                        <span class="project-category">Local AI Migration</span>
-                        <h3 class="noir-project-title">Tajweed Coach</h3>
-                        <p class="noir-project-desc">A privacy-focused Tajweed learning platform using local AI (Faster-Whisper & Ollama) for real-time recitation feedback.</p>
-                        <div class="noir-project-tags">
-                            <span>Faster-Whisper</span> <span>Ollama</span> <span>Python</span> <span>Vue.js</span>
-                        </div>
-                        <a href="https://github.com/Zakir176/Tajweedcoach" target="_blank" class="noir-project-link">View Repository →</a>
-                    </div>
-                </div>
-                <!-- Project 6: Apartex -->
-                <div class="noir-project-card">
-                    <div class="noir-project-info">
-                        <span class="project-category">Booking Platform</span>
-                        <h3 class="noir-project-title">Apartex</h3>
-                        <p class="noir-project-desc">A professional booking ecosystem for managing property listings, reservations, and real-time availability tracking.</p>
-                        <div class="noir-project-tags">
-                            <span>Full-Stack Web</span> <span>Database Design</span> <span>FastAPI</span> <span>Vue 3</span>
-                        </div>
-                        <a href="https://github.com/Zakir176/Apartex" target="_blank" class="noir-project-link">View Repository →</a>
-                    </div>
-                </div>
-                <!-- Project 7: Pickr -->
-                <div class="noir-project-card">
-                    <div class="noir-project-info">
-                        <span class="project-category">Smart Curation Tool</span>
-                        <h3 class="noir-project-title">Pickr</h3>
-                        <p class="noir-project-desc">Mobile-first tool that helps users curate photos by detecting quality issues, blur, and duplicates using intelligent analysis.</p>
-                        <div class="noir-project-tags">
-                            <span>Image Processing</span> <span>Mobile UX</span> <span>JS</span>
-                        </div>
-                        <a href="https://github.com/Zakir176/Pickr" target="_blank" class="noir-project-link">View Repository →</a>
-                    </div>
-                </div>
-                <!-- Project 8: BAS -->
-                <div class="noir-project-card">
-                    <div class="noir-project-info">
-                        <span class="project-category">Barcode Attendance</span>
-                        <h3 class="noir-project-title">BAS</h3>
-                        <p class="noir-project-desc">Automated attendance system replacing paper logs with instant barcode scanning and real-time lecturer dashboards.</p>
-                        <div class="noir-project-tags">
-                            <span>Vue.js 3</span> <span>Supabase</span> <span>Real-time</span>
-                        </div>
-                        <a href="https://github.com/Zakir176/BAS-Web" target="_blank" class="noir-project-link">View Repository →</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div style="text-align: center; margin-top: 60px;">
-                <a href="https://github.com/Zakir176" target="_blank" class="btn-outline">See All Projects on GitHub</a>
             </div>
         </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="content-section">
-            <span class="section-label">Journey</span>
-            <h2 class="section-heading">Professional <span class="text-gradient">Experience</span>.</h2>
-            
-            <div class="noir-experience-stack">
-                <div class="noir-exp-item">
-                    <div class="noir-exp-header">
-                        <h3 class="noir-exp-title">Uniplexity AI</h3>
-                        <span class="noir-exp-date">July 2025 – Feb 2026</span>
-                    </div>
-                    <p class="noir-exp-role text-gradient">Software Development Intern</p>
-                    <ul class="noir-exp-list">
-                        <li>Developed core modules for AI-powered ERP systems for SMEs in Zambia.</li>
-                        <li>Optimized backend APIs and implemented cybersecurity best practices.</li>
-                        <li>Architected scalable cloud-native solutions in an Agile environment.</li>
-                    </ul>
+        <!-- 3. EXPERIENCE (Interactive Horizontal Timeline Rail + Company Spotlight) -->
+        <section id="experience" class="section-block exp-section">
+            <div class="section-container">
+                <div class="section-head section-head--center reveal">
+                    <span class="eyebrow">Experience</span>
+                    <h2 class="section-title">Where I've worked,<br><span class="text-gradient">and what I shipped.</span></h2>
                 </div>
 
-                <div class="noir-exp-item">
-                    <div class="noir-exp-header">
-                        <h3 class="noir-exp-title">Codeveda Technologies</h3>
-                        <span class="noir-exp-date">April 2026 – May 2026</span>
+                <!-- Interactive Timeline Switcher (4 Internships, newest first) -->
+                <div class="exp-rail" role="tablist" aria-label="Work experience timeline">
+                    <div class="exp-rail-track" aria-hidden="true">
+                        <div class="exp-rail-fill" id="expRailFill"></div>
                     </div>
-                    <p class="noir-exp-role text-gradient">Web Development Intern</p>
-                    <ul class="noir-exp-list">
-                        <li>Designed dynamic UIs using Vue.js and mastered full CRUD implementations.</li>
-                        <li>Developed AlphaJournal as a practical application of state management.</li>
-                    </ul>
+                    <div class="exp-avatar-node" id="expAvatarNode" aria-hidden="true">
+                        <img src="images/Profile.jpg" alt="">
+                    </div>
+                    <button class="exp-node active" role="tab" aria-selected="true" data-exp="0" type="button">
+                        <span class="exp-node-dot"></span>
+                        <span class="exp-node-label">ZICTA</span>
+                        <span class="exp-node-date">Nov 2026 – Jan 2027</span>
+                    </button>
+                    <button class="exp-node" role="tab" aria-selected="false" data-exp="1" type="button">
+                        <span class="exp-node-dot"></span>
+                        <span class="exp-node-label">SMART Zambia</span>
+                        <span class="exp-node-date">Oct – Nov 2026</span>
+                    </button>
+                    <button class="exp-node" role="tab" aria-selected="false" data-exp="2" type="button">
+                        <span class="exp-node-dot"></span>
+                        <span class="exp-node-label">Codveda</span>
+                        <span class="exp-node-date">Apr – May 2026</span>
+                    </button>
+                    <button class="exp-node" role="tab" aria-selected="false" data-exp="3" type="button">
+                        <span class="exp-node-dot"></span>
+                        <span class="exp-node-label">Uniplexity AI</span>
+                        <span class="exp-node-date">Jul 2025 – Feb 2026</span>
+                    </button>
+                </div>
+
+                <!-- Two-Column Experience Stage -->
+                <div class="exp-stage reveal">
+                    <!-- Panel 0: ZICTA -->
+                    <div class="exp-panel active" data-exp-panel="0" role="tabpanel">
+                        <div class="exp-details">
+                            <div class="exp-meta-row">
+                                <span class="exp-role-badge">Software Engineer &middot; Internship</span>
+                                <span class="exp-date-pill">Nov 2026 – Jan 2027</span>
+                            </div>
+                            <h3 class="exp-company">ZICTA</h3>
+                            <p class="exp-location">Lusaka, Lusaka Province, Zambia &middot; On-site</p>
+                            <ul class="exp-bullets">
+                                <li>Contributing as a Software Engineering Intern at the Zambia Information and Communications Technology Authority.</li>
+                                <li>Supporting national ICT regulatory software systems, reliable digital services, and institutional engineering workflows.</li>
+                                <li>Collaborating with on-site technical teams in Lusaka on resilient system architecture and modern software delivery.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-brand-card exp-brand-card--zicta">
+                            <div class="brand-logo-wrap brand-logo-wrap--light">
+                                <img src="images/logos/zicta.png" alt="ZICTA official logo" class="brand-logo-img">
+                            </div>
+                            <div class="brand-card-name">ZICTA</div>
+                            <div class="brand-card-tags">
+                                <span>Software Eng</span><span>National ICT</span><span>Systems</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 1: SMART Zambia -->
+                    <div class="exp-panel" data-exp-panel="1" role="tabpanel">
+                        <div class="exp-details">
+                            <div class="exp-meta-row">
+                                <span class="exp-role-badge">ICT Officer &middot; Internship</span>
+                                <span class="exp-date-pill">Oct 2026 – Nov 2026</span>
+                            </div>
+                            <h3 class="exp-company">SMART Zambia — E-Government Division</h3>
+                            <p class="exp-location">Chipata, Eastern Province, Zambia &middot; On-site</p>
+                            <ul class="exp-bullets">
+                                <li>Served as an Information Communication Technology Officer Intern within the E-Government Division in Eastern Province.</li>
+                                <li>Supported provincial government networking, network administration, and core digital connectivity infrastructure.</li>
+                                <li>Assisted with public-sector ICT operations, system troubleshooting, and reliable e-government service uptime.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-brand-card exp-brand-card--smartzambia">
+                            <div class="brand-logo-wrap brand-logo-wrap--light">
+                                <img src="images/logos/smart-zambia.png" alt="SMART Zambia Institute official emblem" class="brand-logo-img">
+                            </div>
+                            <div class="brand-card-name">SMART Zambia</div>
+                            <div class="brand-card-tags">
+                                <span>Networking</span><span>Network Admin</span><span>E-Government</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Codveda Technologies -->
+                    <div class="exp-panel" data-exp-panel="2" role="tabpanel">
+                        <div class="exp-details">
+                            <div class="exp-meta-row">
+                                <span class="exp-role-badge">Web Development Intern</span>
+                                <span class="exp-date-pill">Apr 2026 – May 2026</span>
+                            </div>
+                            <h3 class="exp-company">Codveda Technologies</h3>
+                            <p class="exp-location">Kitwe, Copperbelt Province, Zambia &middot; Remote</p>
+                            <ul class="exp-bullets">
+                                <li>Designed dynamic, responsive user interfaces using Vue.js, modern CSS, and reusable component architectures.</li>
+                                <li>Mastered full CRUD pipelines and predictable client-side state management workflows.</li>
+                                <li>Shipped AlphaJournal as a production-grade showcase of structured frontend engineering.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-brand-card exp-brand-card--codveda">
+                            <div class="brand-logo-wrap brand-logo-wrap--dark">
+                                <img src="images/logos/codveda.png" alt="Codveda Technologies official logo" class="brand-logo-img brand-logo-img--wide">
+                            </div>
+                            <div class="brand-card-name">Codveda Technologies</div>
+                            <div class="brand-card-tags">
+                                <span>Vue.js</span><span>CSS</span><span>CRUD</span><span>State Mgmt</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Uniplexity AI -->
+                    <div class="exp-panel" data-exp-panel="3" role="tabpanel">
+                        <div class="exp-details">
+                            <div class="exp-meta-row">
+                                <span class="exp-role-badge">Full-Stack Software Development Intern</span>
+                                <span class="exp-date-pill">Jul 2025 – Feb 2026</span>
+                            </div>
+                            <h3 class="exp-company">Uniplexity AI</h3>
+                            <p class="exp-location">Zambia &middot; AI-Powered ERP &amp; POS Systems</p>
+                            <ul class="exp-bullets">
+                                <li>Developed an AI-powered POS system with ZRA-aligned invoicing, focusing on accurate tax computation and structured transaction logging.</li>
+                                <li>Built responsive Vue.js frontend interfaces while debugging and optimizing production systems for reliability and performance.</li>
+                                <li>Collaborated directly with senior engineers and leadership (CTO, CFO, CEO), applying cybersecurity fundamentals and secure system design.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-brand-card exp-brand-card--uniplexity">
+                            <div class="brand-logo-wrap brand-logo-wrap--light">
+                                <img src="images/logos/uniplexity.png" alt="Uniplexity AI official logo" class="brand-logo-img">
+                            </div>
+                            <div class="brand-card-name">Uniplexity AI</div>
+                            <div class="brand-card-tags">
+                                <span>Full-Stack</span><span>Vue.js</span><span>ZRA POS</span><span>Security</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Community Section -->
-        <section id="speaking" class="content-section">
-            <span class="section-label">Community</span>
-            <h2 class="section-heading">Speaking & <span class="text-gradient">Impact</span>.</h2>
-            
-            <div class="noir-community-grid">
-                <a href="https://www.linkedin.com/posts/zakir-motala-7b824b23a_dotnetconf2025-dotnet-dotnetmaui-activity-7419826543507505152--QY5" target="_blank" class="noir-community-card">
-                    <div class="comm-icon">🎤</div>
-                    <div class="comm-info">
-                        <h4>.NET Conference Zambia</h4>
-                        <p>Speaker on scalable architectures and cross-platform dev.</p>
-                    </div>
-                </a>
-                <a href="https://www.linkedin.com/posts/zakir-motala-7b824b23a_githubcopilot-ai-developers-activity-7441408150358016000-HlxV" target="_blank" class="noir-community-card">
-                    <div class="comm-icon">🎤</div>
-                    <div class="comm-info">
-                        <h4>GitHub Copilot Dev Days</h4>
-                        <p>Speaker at Kitwe sharing AI-assisted developer workflows.</p>
-                    </div>
-                </a>
-                <a href="https://github.com/vuejs/core/pulls?q=is%3Apr+author%3AZakir176" target="_blank" class="noir-community-card">
-                    <div class="comm-icon">🌍</div>
-                    <div class="comm-info">
-                        <h4>Vue.js Open Source</h4>
-                        <p>Contributor to core reactive systems and SSR handling.</p>
-                    </div>
-                </a>
-            </div>
-        </section>
+        <!-- 4. TOOLKIT (Radial Orbital Constellation + Capability Filter) -->
+        <section id="toolkit" class="section-block toolkit-section">
+            <div class="section-container">
+                <div class="section-head section-head--center reveal">
+                    <span class="eyebrow">Capabilities &amp; Stack</span>
+                    <h2 class="section-title">My toolkit — <span class="text-gradient">end-to-end.</span></h2>
+                </div>
 
-        <!-- About Section -->
-        <section id="about" class="content-section">
-            <span class="section-label">About</span>
-            <h2 class="section-heading">The <span class="text-gradient">Architect</span>.</h2>
-            
-            <div class="noir-about-grid">
-                <div class="noir-about-text">
-                    <p>I’m a Computer Science student and Systems Architect focused on building structured, resilient infrastructures that scale.</p>
-                    <p>My approach is rooted in systems thinking — moving beyond simple interfaces to design data-driven pipelines, secure backend architectures, and high-performance frontend modules.</p>
-                    <div class="noir-interests">
-                        <span class="interest-tag">FinTech</span>
-                        <span class="interest-tag">System Design</span>
-                        <span class="interest-tag">AI Automation</span>
+                <!-- Capability Pillar Filter Pills -->
+                <div class="pillar-tabs reveal" role="tablist" aria-label="Filter toolkit by capability">
+                    <button type="button" class="pillar-tab active" data-pillar="all">All Stack</button>
+                    <button type="button" class="pillar-tab" data-pillar="frontend">Frontend Architecture</button>
+                    <button type="button" class="pillar-tab" data-pillar="backend">Backend Infrastructure</button>
+                    <button type="button" class="pillar-tab" data-pillar="ai">AI &amp; Integration</button>
+                </div>
+
+                <!-- Radial Constellation -->
+                <div class="toolkit-arena reveal" id="toolkitArena">
+                    <!-- Subtle radiating dotted lines -->
+                    <svg class="toolkit-rays" viewBox="0 0 600 420" fill="none" aria-hidden="true">
+                        <circle cx="300" cy="210" r="115" stroke="currentColor" stroke-dasharray="3 7" opacity="0.22" />
+                        <circle cx="300" cy="210" r="185" stroke="currentColor" stroke-dasharray="3 9" opacity="0.14" />
+                        <line x1="300" y1="210" x2="115" y2="90" stroke="currentColor" stroke-dasharray="3 6" opacity="0.22" />
+                        <line x1="300" y1="210" x2="485" y2="90" stroke="currentColor" stroke-dasharray="3 6" opacity="0.22" />
+                        <line x1="300" y1="210" x2="70" y2="210" stroke="currentColor" stroke-dasharray="3 6" opacity="0.22" />
+                        <line x1="300" y1="210" x2="530" y2="210" stroke="currentColor" stroke-dasharray="3 6" opacity="0.22" />
+                        <line x1="300" y1="210" x2="115" y2="330" stroke="currentColor" stroke-dasharray="3 6" opacity="0.22" />
+                        <line x1="300" y1="210" x2="485" y2="330" stroke="currentColor" stroke-dasharray="3 6" opacity="0.22" />
+                    </svg>
+
+                    <div class="toolkit-center">
+                        <div class="toolkit-count">12 tools.</div>
+                        <div class="toolkit-tagline">Zero handoffs.</div>
+                    </div>
+
+                    <!-- Radial Tool Nodes with Crisp Brand SVGs -->
+                    <button type="button" class="tool-node" style="--x: 19%; --y: 19%;" data-pillar="backend" data-name=".NET Core" data-role="Backend Infrastructure" data-desc="High-concurrency C# APIs, clean architecture, and institutional-scale enterprise systems." aria-label=".NET Core">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="#512BD4"/><text x="16" y="20.5" text-anchor="middle" fill="#fff" font-family="Sora,sans-serif" font-size="10.5" font-weight="800">.NET</text></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 34%; --y: 12%;" data-pillar="backend" data-name="C#" data-role="Backend Infrastructure" data-desc="Strongly-typed systems engineering for FinTech, POS compliance, and ERP core modules." aria-label="C#">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#68217A"/><text x="16" y="20.5" text-anchor="middle" fill="#fff" font-family="Sora,sans-serif" font-size="11.5" font-weight="800">C#</text></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 66%; --y: 12%;" data-pillar="frontend" data-name="Vue 3" data-role="Frontend Architecture" data-desc="Reactive component systems, Composition API, Pinia state, and open-source core contributions." aria-label="Vue 3">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28"><path d="M2 5h5.6L16 19.5 24.4 5H30L16 29 2 5z" fill="#42B883"/><path d="M7.6 5h5.2L16 10.6 19.2 5h5.2L16 19.5 7.6 5z" fill="#35495E"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 81%; --y: 19%;" data-pillar="frontend" data-name="TypeScript" data-role="Frontend Architecture" data-desc="End-to-end type safety across reactive web interfaces and API contracts." aria-label="TypeScript">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="7" fill="#3178C6"/><text x="17.5" y="24" text-anchor="middle" fill="#fff" font-family="Sora,sans-serif" font-size="13.5" font-weight="800">TS</text></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 11%; --y: 48%;" data-pillar="backend" data-name="PostgreSQL" data-role="Backend Infrastructure" data-desc="Relational schema design, indexing, and reliable transactional data pipelines." aria-label="PostgreSQL">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28" fill="none"><ellipse cx="16" cy="9" rx="10" ry="4.5" fill="#336791"/><path d="M6 9v14c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5V9" stroke="#336791" stroke-width="2.4" fill="rgba(51,103,145,0.22)"/><path d="M6 16c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5" stroke="#69B3E7" stroke-width="2"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 89%; --y: 48%;" data-pillar="frontend" data-name="Tailwind CSS" data-role="Frontend Architecture" data-desc="Utility-first design systems engineered for crisp editorial precision and responsiveness." aria-label="Tailwind CSS">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 8c-3.7 0-6 1.8-7 5.5 1.4-1.8 3-2.5 4.9-2 1.1.3 1.9 1.1 2.7 2 1.4 1.4 3 3 6.4 3 3.7 0 6-1.8 7-5.5-1.4 1.8-3 2.5-4.9 2-1.1-.3-1.9-1.1-2.7-2C21 9.6 19.4 8 16 8zm-7 8.5c-3.7 0-6 1.8-7 5.5 1.4-1.8 3-2.5 4.9-2 1.1.3 1.9 1.1 2.7 2 1.4 1.4 3 3 6.4 3 3.7 0 6-1.8 7-5.5-1.4 1.8-3 2.5-4.9 2-1.1-.3-1.9-1.1-2.7-2-1.4-1.4-3-3-6.4-3z" fill="#06B6D4"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 19%; --y: 78%;" data-pillar="backend" data-name="FastAPI" data-role="Backend Infrastructure" data-desc="Async Python services and WebSocket backends powering real-time apps like Aura Vibe &amp; Apartex." aria-label="FastAPI">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="14" fill="#009688"/><path d="M17.2 6.5L9.5 17.4h5.6l-1.3 8.1 8.7-11.2h-5.6l.3-7.8z" fill="#fff"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 34%; --y: 86%;" data-pillar="ai" data-name="Python" data-role="AI & System Integration" data-desc="Automation scripts, local AI orchestration, media indexing, and backend microservices." aria-label="Python">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28"><path d="M15.8 4C11 4 11.3 6.1 11.3 6.1v2.2h4.6v.8H9.5S6 8.7 6 13.7s3.1 4.8 3.1 4.8h1.8v-2.4s-.1-3 3-3h5.1s2.8 0 2.8-2.7V6.6S22.2 4 15.8 4zm-2.3 1.7a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" fill="#3776AB"/><path d="M16.2 28c4.8 0 4.5-2.1 4.5-2.1v-2.2h-4.6v-.8h6.4s3.5.4 3.5-4.6-3.1-4.8-3.1-4.8h-1.8v2.4s.1 3-3 3H13s-2.8 0-2.8 2.7v3.8S9.8 28 16.2 28zm2.3-1.7a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" fill="#FFD43B"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 66%; --y: 86%;" data-pillar="ai" data-name="Ollama" data-role="AI & System Integration" data-desc="Privacy-first local LLM inference pipelines integrated directly into user-facing apps." aria-label="Ollama">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28" fill="none"><rect width="32" height="32" rx="9" fill="#18181f" stroke="#BC00FF" stroke-width="1.6"/><path d="M16 7.5l2.2 5.3 5.3 2.2-5.3 2.2L16 22.5l-2.2-5.3-5.3-2.2 5.3-2.2L16 7.5z" fill="#00D1FF"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 81%; --y: 78%;" data-pillar="backend" data-name="Supabase" data-role="Backend Infrastructure" data-desc="Real-time Postgres sync, auth, and instant lecturer dashboards for BAS." aria-label="Supabase">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28"><path d="M18.1 27.4c-.7.9-2.1.4-2.1-.7V17h9.5c1.1 0 1.7 1.3 1 2.2l-8.4 8.2z" fill="#3ECF8E"/><path d="M13.9 4.6c.7-.9 2.1-.4 2.1.7V15H6.5c-1.1 0-1.7-1.3-1-2.2l8.4-8.2z" fill="#249361"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 24%; --y: 48%;" data-pillar="ai" data-name="ERP &amp; REST" data-role="AI & System Integration" data-desc="Connecting AI modules, tax compliance workflows, and business systems cleanly." aria-label="ERP and REST APIs">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="#00D1FF" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="16" r="3"/><circle cx="24" cy="9" r="3"/><circle cx="24" cy="23" r="3"/><path d="M10.8 14.8l10.4-4.6M10.8 17.2l10.4 4.6"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="tool-node" style="--x: 76%; --y: 48%;" data-pillar="frontend" data-name="Git &amp; Agile" data-role="Engineering Workflow" data-desc="Clean PR workflows, open-source collaboration, Postman testing, and reliable releases." aria-label="Git and Agile">
+                        <span class="tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28"><rect x="4.5" y="4.5" width="23" height="23" rx="4" transform="rotate(45 16 16)" fill="#F05032"/><circle cx="16" cy="11" r="2.1" fill="#fff"/><circle cx="16" cy="21" r="2.1" fill="#fff"/><circle cx="21" cy="16" r="2.1" fill="#fff"/><path d="M16 13v6M17.5 12.5l2 2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Active Tool Readout Bar (matches mobile/desktop video detail bar) -->
+                <div class="tool-readout" id="toolReadout" aria-live="polite">
+                    <span class="tool-readout-badge" id="toolReadoutBadge">.NET</span>
+                    <div class="tool-readout-copy">
+                        <strong id="toolReadoutName">.NET Core</strong>
+                        <span class="tool-readout-role" id="toolReadoutRole">Backend Infrastructure</span>
+                        <p id="toolReadoutDesc">High-concurrency C# APIs, clean architecture, and institutional-scale enterprise systems.</p>
                     </div>
                 </div>
-                <div class="noir-about-visual">
-                    <img src="images/Profile.jpg" alt="Zakir Motala" class="about-image-mini">
+            </div>
+        </section>
+
+        <!-- 5. SPEAKING & IMPACT (Dotted World Map + Pinned Cards) & ABOUT -->
+        <section id="impact" class="section-block impact-section">
+            <div class="section-container">
+                <div class="section-head section-head--center reveal">
+                    <span class="eyebrow">Community &amp; Impact</span>
+                    <h2 class="section-title">Speaking &amp; <span class="text-gradient">open source.</span></h2>
+                    <p class="section-subtitle">Sharing architectures on stage in Zambia and contributing to global open-source ecosystems.</p>
+                </div>
+
+                <!-- Dotted World Map Backdrop with Continental Silhouette & Anchored Beacons -->
+                <div class="map-stage reveal">
+                    <svg class="world-map-svg" viewBox="0 0 1000 460" fill="none" aria-hidden="true">
+                        <defs>
+                            <pattern id="mapDots" width="11" height="11" patternUnits="userSpaceOnUse">
+                                <circle cx="2.5" cy="2.5" r="1.7" fill="currentColor"/>
+                            </pattern>
+                            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#00D1FF"/>
+                                <stop offset="100%" stop-color="#BC00FF"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Continental Silhouette filled with dot matrix -->
+                        <g fill="url(#mapDots)" opacity="0.42">
+                            <!-- North America -->
+                            <path d="M90 78 L155 58 L235 66 L275 110 L248 165 L210 198 L175 215 L150 185 L112 155 L82 115 Z"/>
+                            <!-- South America -->
+                            <path d="M235 230 L285 245 L322 292 L298 365 L268 418 L244 405 L238 335 L218 272 Z"/>
+                            <!-- Europe -->
+                            <path d="M448 76 L515 62 L575 74 L585 118 L545 142 L485 148 L452 128 Z"/>
+                            <!-- Africa -->
+                            <path d="M452 162 L538 158 L586 196 L602 252 L575 322 L542 372 L512 375 L490 315 L458 258 L438 205 Z"/>
+                            <!-- Asia -->
+                            <path d="M585 68 L715 58 L835 82 L882 135 L848 198 L792 232 L725 225 L668 242 L615 205 L588 152 Z"/>
+                            <!-- Australia / Oceania -->
+                            <path d="M785 292 L862 288 L895 332 L868 378 L798 372 L772 332 Z"/>
+                        </g>
+
+                        <!-- Subtle arc from Zambia (548, 308) to Global Open Source hubs -->
+                        <path d="M548 308 Q 520 175 495 115" stroke="url(#arcGrad)" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.65"/>
+                        <path d="M548 308 Q 395 190 210 140" stroke="url(#arcGrad)" stroke-width="1.4" stroke-dasharray="4 6" opacity="0.45"/>
+
+                        <!-- Zambia / Kitwe Live Beacon -->
+                        <circle cx="548" cy="308" r="14" fill="#00D1FF" opacity="0.18" class="map-pulse"/>
+                        <circle cx="548" cy="308" r="5" fill="#00D1FF"/>
+                        <text x="562" y="312" fill="currentColor" font-family="Sora,sans-serif" font-size="11" font-weight="700" opacity="0.78">ZAMBIA · KITWE</text>
+
+                        <!-- Global Open Source Beacon -->
+                        <circle cx="495" cy="115" r="11" fill="#BC00FF" opacity="0.18" class="map-pulse"/>
+                        <circle cx="495" cy="115" r="4" fill="#BC00FF"/>
+                    </svg>
+
+                    <div class="pinned-cards-grid">
+                        <a href="https://www.linkedin.com/posts/zakir-motala-7b824b23a_dotnetconf2025-dotnet-dotnetmaui-activity-7419826543507505152--QY5" target="_blank" rel="noopener noreferrer" class="pin-card pin-card--1">
+                            <div class="pin-header">
+                                <span class="pin-dot"></span>
+                                <span class="pin-location">Zambia &middot; Stage Talk</span>
+                            </div>
+                            <h3 class="pin-title">.NET Conference Zambia</h3>
+                            <p class="pin-desc">Spoke on building scalable backend architectures and resilient cross-platform .NET systems.</p>
+                            <span class="pin-link">View highlight &rarr;</span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/posts/zakir-motala-7b824b23a_githubcopilot-ai-developers-activity-7441408150358016000-HlxV" target="_blank" rel="noopener noreferrer" class="pin-card pin-card--2">
+                            <div class="pin-header">
+                                <span class="pin-dot"></span>
+                                <span class="pin-location">Kitwe &middot; Dev Days</span>
+                            </div>
+                            <h3 class="pin-title">GitHub Copilot Dev Days</h3>
+                            <p class="pin-desc">Shared practical AI-assisted developer workflows and modern engineering practices with local builders.</p>
+                            <span class="pin-link">View highlight &rarr;</span>
+                        </a>
+
+                        <a href="https://github.com/vuejs/core/pulls?q=is%3Apr+author%3AZakir176" target="_blank" rel="noopener noreferrer" class="pin-card pin-card--3">
+                            <div class="pin-header">
+                                <span class="pin-dot"></span>
+                                <span class="pin-location">Global &middot; Open Source</span>
+                            </div>
+                            <h3 class="pin-title">Vue.js Core Contributor</h3>
+                            <p class="pin-desc">Contributed directly to Vue.js core reactive systems and server-side rendering (SSR) handling.</p>
+                            <span class="pin-link">Inspect PRs &rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Compact Editorial About Block ("The Architect") -->
+                <div id="about" class="about-card reveal">
+                    <div class="about-copy">
+                        <span class="eyebrow">The Architect</span>
+                        <h3 class="about-heading">Systems thinking over quick patches.</h3>
+                        <p>
+                            I’m a Computer Science student and Systems Architect focused on building structured, resilient infrastructures that scale. My approach moves beyond surface-level interfaces to engineer data-driven pipelines, secure backend architectures, and high-performance frontend modules.
+                        </p>
+                        <div class="tag-row">
+                            <span>FinTech</span>
+                            <span>System Design</span>
+                            <span>AI Automation</span>
+                            <span>Open Source</span>
+                        </div>
+                    </div>
+                    <div class="about-portrait-wrap">
+                        <img src="images/Profile.jpg" alt="Zakir Motala" class="about-portrait">
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="services" style="padding-top: 100px;">
-            <span class="section-label">Contact</span>
-            <h2 class="section-heading" style="text-align: center;">Let's <span class="text-gradient">Connect</span>.</h2>
-            
-            <div class="noir-contact-grid">
-                <a href="mailto:zakirhusseinmotala76@gmail.com" class="noir-contact-card">
-                    <span class="contact-icon">📧</span>
-                    <span>Email</span>
-                </a>
-                <a href="https://linkedin.com/in/zakir-motala" target="_blank" class="noir-contact-card">
-                    <span class="contact-icon">💼</span>
-                    <span>LinkedIn</span>
-                </a>
+        <!-- 6. EDITORIAL CTA -->
+        <section id="contact" class="section-block cta-section">
+            <div class="section-container cta-inner reveal">
+                <img src="images/Profile.jpg" alt="Zakir Motala" class="cta-avatar">
+                <h2 class="cta-heading">Have something to build?<br><span class="text-gradient">Let's make it real.</span></h2>
+                <p class="cta-sub">Open to systems architecture, full-stack engineering, and technical speaking opportunities.</p>
+                <div class="cta-actions">
+                    <a href="mailto:zakirmotala76@gmail.com" class="pill-btn pill-btn--primary">Email me</a>
+                    <button type="button" class="pill-btn pill-btn--ghost copy-email-btn" data-copy-email="zakirmotala76@gmail.com">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        Copy email
+                    </button>
+                    <a href="https://linkedin.com/in/zakir-motala" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--ghost">Connect on LinkedIn</a>
+                </div>
             </div>
         </section>
+    </main>
 
-        <!-- Simple Footer -->
-        <footer style="padding: 100px 60px 60px; text-align: center; border-top: 1px solid var(--border);">
-            <p style="color: var(--text-gray); font-size: 0.9rem;">&copy; 2026 Zakir Motala | Systems Architect & Full-Stack Developer</p>
-        </footer>
+    <!-- Always-Dark High-Contrast Editorial Footer (Video Signature) -->
+    <footer class="mega-footer">
+        <div class="mega-footer-inner">
+            <div class="footer-columns">
+                <div class="footer-contact-col">
+                    <div class="footer-email-row">
+                        <a href="mailto:zakirmotala76@gmail.com" class="footer-email">zakirmotala76@gmail.com</a>
+                        <button type="button" class="footer-copy-chip copy-email-btn" data-copy-email="zakirmotala76@gmail.com" aria-label="Copy email address">Copy</button>
+                    </div>
+                    <p class="footer-loc">Zambia &middot; Systems Architect &amp; Full-Stack Developer</p>
+                </div>
+
+                <div class="footer-links-group">
+                    <div>
+                        <span class="footer-col-title">Work</span>
+                        <a href="#proj-ub-app">UB App</a>
+                        <a href="#proj-streamos">StreamOS</a>
+                        <a href="#proj-aura-vibe">Aura Vibe</a>
+                        <a href="#proj-tajweed-coach">Tajweed Coach</a>
+                    </div>
+                    <div>
+                        <span class="footer-col-title">Elsewhere</span>
+                        <a href="https://github.com/Zakir176" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://linkedin.com/in/zakir-motala" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="mailto:zakirmotala76@gmail.com">Email</a>
+                    </div>
+                    <div>
+                        <span class="footer-col-title">Navigate</span>
+                        <a href="#projects">Selected Work</a>
+                        <a href="#experience">Experience</a>
+                        <a href="#toolkit">Toolkit</a>
+                        <a href="#impact">Impact</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mega-wordmark" aria-hidden="true">ZAKIR MOTALA</div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Zakir Motala. Built with precision.</span>
+                <a href="#top" class="back-to-top">Back to top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copy Toast Notification -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="toastText">Copied zakirmotala76@gmail.com</span>
     </div>
 
     <script src="script.js"></script>
